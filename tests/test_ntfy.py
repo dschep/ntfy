@@ -31,3 +31,19 @@ class ErrorTestCase(TestCase):
     def test_backenderror(self):
         ret = ntfy.notify('message', 'title')
         self.assertEqual(ret, 1)
+
+
+class BackendsEmptyTestCase(TestCase):
+    @patch('ntfy.backends.default.notify')
+    def test_backends_none_falls_back_to_default(self, mock_notify):
+        mock_notify.return_value = None
+        ret = notify('message', 'title', {'backends': None})
+        self.assertEqual(ret, 0)
+        mock_notify.assert_called_once()
+
+    @patch('ntfy.backends.default.notify')
+    def test_backends_empty_list_falls_back_to_default(self, mock_notify):
+        mock_notify.return_value = None
+        ret = notify('message', 'title', {'backends': []})
+        self.assertEqual(ret, 0)
+        mock_notify.assert_called_once()

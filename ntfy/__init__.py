@@ -26,7 +26,8 @@ def notify(message, title, config=None, **kwargs):
     ret = 0
     retcode = kwargs.pop('retcode', None)
 
-    for backend in config.get('backends', ['default']):
+    backends = config.get('backends') or ['default']
+    for backend in backends:
         backend_config = config.get(backend, {})
         backend_config.update(kwargs)
         if 'backend' in backend_config:
